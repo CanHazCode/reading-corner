@@ -1,0 +1,349 @@
+
+/* ==================================
+   GLOBAL COLOURS
+================================== */
+
+body {
+    background-color: #241B2B;
+    color: #E8DDEB;
+}
+
+
+/* ==================================
+   BINGO PAGE
+================================== */
+
+.bingo-container {
+    display: flex;
+    align-items: flex-start;
+    gap: 25px;
+    justify-content: center;
+}
+
+.bingo-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 150px);
+    grid-template-rows: repeat(5, 150px);
+    gap: 8px;
+}
+
+.flip-card {
+    width: 150px;
+    height: 150px;
+    perspective: 1000px;
+    cursor: pointer;
+}
+
+.flip-card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.8s;
+    transform-style: preserve-3d;
+}
+
+.flip-card:hover .flip-card-inner,
+.flip-card.is-selected .flip-card-inner {
+    transform: rotateY(180deg);
+}
+
+.flip-card-front,
+.flip-card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 12px;
+    box-sizing: border-box;
+}
+
+/* Incomplete cards */
+
+.flip-card.incomplete .flip-card-front,
+.flip-card.incomplete .flip-card-back {
+    background: #59445F;
+    color: #F5C6DF;
+}
+
+/* Completed cards */
+
+.flip-card.completed .flip-card-front,
+.flip-card.completed .flip-card-back {
+    background: #A66F91;
+    color: #241B2B;
+}
+
+/* Card backs */
+
+.flip-card-back {
+    transform: rotateY(180deg);
+    font-size: 14px;
+}
+
+.flip-card-back h2 {
+    font-size: 16px;
+    color: inherit;
+}
+
+/* Free space */
+
+.flip-card.completed .flip-card-front,
+.flip-card.completed .flip-card-back {
+    border: 1px solid #D6A6C9;
+}
+
+
+/* ==================================
+   BINGO SIDEBAR
+================================== */
+
+.bingo-sidebar {
+    width: 320px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    align-self: stretch;
+    gap: 15px;
+}
+
+/* All sidebar blocks */
+
+.book-details,
+.bingo-info,
+.bingo-progress,
+.bingo-lines {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 20px;
+    background: #393044;
+    border-radius: 12px;
+    color: #E8DDEB;
+}
+
+/* Book details */
+
+.book-details {
+    flex: 1;
+    min-height: 300px;
+}
+
+.book-details h2,
+.book-details h3 {
+    color: #F5C6DF;
+}
+
+.book-details p {
+    color: #E8DDEB;
+}
+
+/* Sidebar headings */
+
+.bingo-info h2,
+.bingo-progress h2,
+.bingo-lines h2 {
+    color: #F5C6DF;
+    margin-top: 0;
+}
+
+/* Sidebar text */
+
+.bingo-info p,
+.bingo-progress p,
+.bingo-lines p {
+    color: #E8DDEB;
+    font-size: 15px;
+    margin: 10px 0;
+}
+
+/* Bingo progress */
+
+.bingo-progress {
+    text-align: center;
+}
+
+.bingo-progress p {
+    font-size: 18px;
+    margin-bottom: 0;
+}
+
+/* Bingo lines */
+
+.bingo-lines {
+    text-align: center;
+}
+
+
+/* ==================================
+   LANDING PAGE
+================================== */
+
+.landing-page {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 30px;
+    box-sizing: border-box;
+}
+
+.landing-page h1 {
+    color: #F5C6DF;
+    font-size: 36px;
+    margin-bottom: 10px;
+}
+
+.landing-subtitle {
+    color: #E8DDEB;
+    margin-bottom: 35px;
+}
+
+.link-tree {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    width: 100%;
+    max-width: 420px;
+}
+
+.landing-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 20px;
+    background: #393044;
+    color: #F5C6DF;
+    text-decoration: none;
+    border: 1px solid #59445F;
+    border-radius: 12px;
+    transition: 0.3s ease;
+}
+
+.landing-link:hover {
+    background: #59445F;
+    border-color: #D6A6C9;
+    transform: translateY(-3px);
+}
+
+.landing-link span:nth-child(2) {
+    flex-grow: 1;
+    font-weight: bold;
+}
+
+
+/* ==================================
+   HOME BUTTON
+================================== */
+
+.home-button {
+    display: inline-block;
+    margin: 20px;
+    padding: 10px 18px;
+    background: #393044;
+    color: #F5C6DF;
+    text-decoration: none;
+    border: 1px solid #59445F;
+    border-radius: 8px;
+    transition: 0.3s ease;
+}
+
+.home-button:hover {
+    background: #59445F;
+    border-color: #D6A6C9;
+    transform: translateY(-2px);
+}
+
+
+/* ==================================
+   READING LOG PAGE
+================================== */
+
+.reading-log-page {
+    width: 100%;
+    max-width: 750px;
+    margin: 0 auto;
+    padding: 20px;
+    box-sizing: border-box;
+    text-align: center;
+}
+
+.reading-log-page h1 {
+    color: #F5C6DF;
+    margin-bottom: 10px;
+}
+
+.reading-log-page h2 {
+    color: #F5C6DF;
+    margin-bottom: 30px;
+}
+
+
+/* ==================================
+   BOOK LIST
+================================== */
+
+.reading-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+}
+
+.reading-entry {
+    background: #393044;
+    color: #E8DDEB;
+    border: 1px solid #59445F;
+    border-radius: 10px;
+    text-align: left;
+    overflow: hidden;
+}
+
+
+/* Clickable book title */
+
+.reading-entry summary {
+    padding: 16px 20px;
+    color: #F5C6DF;
+    font-weight: bold;
+    cursor: pointer;
+    list-style: none;
+    position: relative;
+    padding-right: 45px;
+}
+
+.reading-entry summary::-webkit-details-marker {
+    display: none;
+}
+
+.reading-entry summary::after {
+    content: "+";
+    position: absolute;
+    right: 20px;
+    font-size: 20px;
+}
+
+.reading-entry[open] summary::after {
+    content: "−";
+}
+
+
+/* Expanded book details */
+
+.book-info {
+    padding: 5px 20px 15px;
+    border-top: 1px solid #59445F;
+    line-height: 1.6;
+    color: #E8DDEB;
+}
+
+.book-info p {
+    margin: 10px 0;
+}

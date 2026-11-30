@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bug's Book Bingo</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+    <body>
+
+        <a href="index.html" class="home-button">
+            ← Home
+        </a>
+        
+
+
+<div class="bingo-container">
+
+    <!-- Bingo Grid -->
+    <div class="bingo-grid" id="bingo-grid"></div>
+
+    <!-- Sidebar -->
+    <div class="bingo-sidebar">
+
+        <div class="book-details" id="book-details">
+            <h2>Select a challenge</h2>
+            <p>Click a bingo card to see the book details.</p>
+        </div>
+
+        <div class="bingo-info">
+            <h2>Challenge Dates</h2>
+            <p>Start Date: <span id="start-date"></span></p>
+            <p>End Date: <span id="end-date"></span></p>
+            <p>Date Completed: <span id="completed-date"></span></p>
+        </div>
+
+        <div class="bingo-progress">
+            <h2>Bingo Progress</h2>
+            <p id="squares-remaining">24 of 24 squares remaining</p>
+        </div>
+
+        <div class="bingo-lines">
+            <h2>Bingo Lines</h2>
+            <p id="bingo-lines">0 of 12 lines completed</p>
+        </div>
+
+    </div>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/bingo.js"></script>
+
+
+    </body>
+</html>
